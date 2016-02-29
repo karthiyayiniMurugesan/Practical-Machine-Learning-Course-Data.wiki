@@ -19,7 +19,7 @@ This study uses the dataset file that was created by Human Activity Recognition 
    training  <- read.csv("pml-training.csv")
 
 ### V.	Data Preprocessing 
-**a. Removing first column : **
+#####a. Removing first column : 
      this ID attribute is removed to avoid interfering with ML algorithms
            training <- training [c(-1)]
 
