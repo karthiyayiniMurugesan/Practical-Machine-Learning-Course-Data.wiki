@@ -23,10 +23,10 @@ This study uses the dataset file that was created by Human Activity Recognition 
      this ID attribute is removed to avoid interfering with ML algorithms
            training <- training [c(-1)]
 
-**b.	Convert empty entries into NA **
+#####b.	Convert empty entries into NA 
              training[training==""] <- NA
 
-**c.	Remove the columns with more NA **
+#####c.	Remove the columns with more NA 
            ##Create a vector to keep track of columns with more NAs
            NAcols <- rep(FALSE, ncol(training)) ## default it to no NAs
             ## iterate through all columns and flag those with lots of NAs to get rid ##of them in the next step
@@ -38,7 +38,7 @@ This study uses the dataset file that was created by Human Activity Recognition 
        ## eliminate columns with more NAs 
        training2 <- training[,!NAcols]
 
-**d.	Irrelevant column removal **
+#####d.	Irrelevant column removal 
           training3 <- training2[,-c(1:6)]
 
 After data preprocessing the training dataset contains 53 attributes, down from 160. One of these attributes classe is the outcome we are trying to predict, so the cleaned dataset contains 52 predictor attributes. Do the same for testing dataset 
