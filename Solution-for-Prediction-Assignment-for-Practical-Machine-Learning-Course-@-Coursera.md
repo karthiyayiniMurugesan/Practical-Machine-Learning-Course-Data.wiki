@@ -11,8 +11,8 @@ Dept. of CSE, Sri Eshwar College of Engineering, Anna University, Tamil Nadu
 This study uses the dataset file that was created by Human Activity Recognition Project. In this project several athletes were asked to perform some weight lifting exercises in 5 different ways but only one was the correct way of performing the lifting. The outcome of this project are two datasets, a training and testing datasets are made available for further study at [1]. Each of these datasets contains several attributes based on which the quality of weight-lifting exercises is determined. The last attribute classe is the outcome attribute that specifies of quality weight-lifting exercise using any one of these five levels A,B,C,D,E. These classe attribute information are supplied in the training dataset but not in the testing dataset. This study aims to build a predict model to find the classe for each of the 20 observations provided in the testing dataset.
 
 ### III.	Package Required 
-library(corrplot)
-library(caret)
+    library(corrplot)
+    library(caret)
 
 ### IV.	Loading Required Datasets 
 testing   <- read.csv("pml-testing.csv")
