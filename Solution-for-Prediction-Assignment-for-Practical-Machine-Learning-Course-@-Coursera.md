@@ -19,26 +19,27 @@ This study uses the dataset file that was created by Human Activity Recognition 
    training  <- read.csv("pml-training.csv")
 
 ### V.	Data Preprocessing 
-**a. Removing first column : **this ID attribute is removed to avoid interfering with ML algorithms
-     training <- training [c(-1)]
+**a. Removing first column : **
+     this ID attribute is removed to avoid interfering with ML algorithms
+           training <- training [c(-1)]
 
 **b.	Convert empty entries into NA **
-   training[training==""] <- NA
+             training[training==""] <- NA
 
 **c.	Remove the columns with more NA **
-    ##Create a vector to keep track of columns with more NAs
-    NAcols <- rep(FALSE, ncol(training)) ## default it to no NAs
-   ## iterate through all columns and flag those with lots of NAs to get rid ##of them in the next step
-   for (i in 1:ncol(training)) {
-        if( sum(is.na(training[,i])) > 100) {
-                NAcols[i] <- TRUE
-        }
-   }
-   ## eliminate columns with more NAs 
-   training2 <- training[,!NAcols]
+           ##Create a vector to keep track of columns with more NAs
+           NAcols <- rep(FALSE, ncol(training)) ## default it to no NAs
+            ## iterate through all columns and flag those with lots of NAs to get rid ##of them in the next step
+          for (i in 1:ncol(training)) {
+             if( sum(is.na(training[,i])) > 100) {
+                  NAcols[i] <- TRUE
+            }
+       }
+       ## eliminate columns with more NAs 
+       training2 <- training[,!NAcols]
 
 **d.	Irrelevant column removal **
-   training3 <- training2[,-c(1:6)]
+          training3 <- training2[,-c(1:6)]
 
 After data preprocessing the training dataset contains 53 attributes, down from 160. One of these attributes classe is the outcome we are trying to predict, so the cleaned dataset contains 52 predictor attributes. Do the same for testing dataset 
     clean1 <- colnames(training3)
